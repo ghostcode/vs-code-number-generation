@@ -1,0 +1,73 @@
+{
+  "name": "number-sequence",
+  "displayName": "序号生成",
+  "description": "在多列选择时输入起始数字，自动按顺序生成递增数字序列",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-publisher-name/vs-code-number-generation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-publisher-name/vs-code-number-generation/issues"
+  },
+  "homepage": "https://github.com/your-publisher-name/vs-code-number-generation#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "number",
+    "sequence",
+    "multi-cursor",
+    "increment",
+    "numbering",
+    "generate",
+    "editor"
+  ],
+  "activationEvents": [
+    "onCommand:number-sequence.insertSequence"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "number-sequence.insertSequence",
+        "title": "插入数字序列",
+        "category": "Number Sequence"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "number-sequence.insertSequence",
+        "key": "ctrl+shift+n",
+        "mac": "cmd+shift+n",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  }
+}
